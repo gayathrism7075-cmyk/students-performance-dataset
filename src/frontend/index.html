@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A descriptive dashboard prototype for student academic performance."
+    >
+    <title>Student Performance Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Student Performance Dashboard home">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>Student Performance</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="prototype-tag">Prototype · first 10 records</span>
+        <button class="button button-secondary" id="refresh-button" type="button">
+          Refresh data
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard" id="overview">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">EDUCATION ANALYTICS</p>
+          <h1>Academic overview</h1>
+          <p class="intro-copy">
+            Explore subject scores and sample-level group comparisons.
+          </p>
+        </div>
+        <div class="sample-count" aria-live="polite">
+          <span class="sample-dot" aria-hidden="true"></span>
+          <span id="record-count">Loading sample...</span>
+        </div>
+      </section>
+
+      <div class="notice" id="scope-notice">
+        This prototype is limited to the first 10 records. Findings are descriptive,
+        not causal, and cannot be generalized to a wider student population.
+      </div>
+
+      <div class="status-message" id="status-message" role="status" aria-live="polite">
+        Loading dashboard data...
+      </div>
+
+      <section aria-labelledby="kpi-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AT A GLANCE</p>
+            <h2 id="kpi-heading">Average scores</h2>
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpi-grid" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="charts-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SCORE PATTERNS</p>
+            <h2 id="charts-heading">Visual exploration</h2>
+          </div>
+          <p class="section-note">Charts describe only the available sample.</p>
+        </div>
+        <div class="chart-grid" id="chart-grid"></div>
+      </section>
+
+      <section class="analysis-grid" aria-label="Group comparisons and insights">
+        <div class="panel comparison-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">COMPARE GROUPS</p>
+              <h2>Score averages</h2>
+            </div>
+          </div>
+          <div class="filters">
+            <label>
+              Group by
+              <select id="dimension-select" disabled>
+                <option value="gender">Gender</option>
+                <option value="test preparation course">Test preparation</option>
+                <option value="parental level of education">Parental education</option>
+              </select>
+            </label>
+            <label>
+              Category
+              <select id="category-select" disabled>
+                <option value="">All categories</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Students</th>
+                  <th scope="col">Math</th>
+                  <th scope="col">Reading</th>
+                  <th scope="col">Writing</th>
+                  <th scope="col">Overall</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-body">
+                <tr>
+                  <td class="empty-state" colspan="6">Waiting for analysis data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Means exclude missing scores; student counts show the group size.
+          </p>
+        </div>
+
+        <aside class="panel insights-panel" aria-labelledby="insights-heading">
+          <p class="eyebrow">OBSERVED IN THIS SAMPLE</p>
+          <h2 id="insights-heading">Quick insights</h2>
+          <ul class="insight-list" id="insight-list">
+            <li>Insights will appear when analysis data is available.</li>
+          </ul>
+          <p class="insight-caveat">
+            These patterns are exploratory and should not be used to assess individual
+            students or infer causes.
+          </p>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>Student Academic Performance Analysis Dashboard</span>
+        <span>Prototype · Maximum 10 source records</span>
+      </footer>
+    </main>
+  </body>
+</html>
